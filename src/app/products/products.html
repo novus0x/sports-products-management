@@ -1,0 +1,40 @@
+<div class="container mt-5">
+    <!--Title-->
+    <h2 class="mb-3 text-center mb-5">Sports Products Catalog</h2>
+
+    <div class="alert alert-info text-center mb-5">
+        The products are fetched from the external API
+        (<a href="https://inproyi.com/deportivo/proydeportivo/index.php/listaproductos" target="_blank">Inproyi
+            Deportivo</a>)
+        and are returned in Spanish.
+    </div>
+
+    <!--Loading Spinner-->
+    <div *ngIf="loading" class="d-flex justify-content-center my-5">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+    </div>
+
+    <!--Error Message-->
+    <div *ngIf="error" class="alert alert-danget text-center">{{ error }}</div>
+
+    <!--Products Grid-->
+    <div class="row">
+        <div *ngFor="let product of products | paginate: { itemsPerPage: itemsPerPage, currentPage: page }"
+            class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm p-4">
+                <h5 class="card-title">{{ product.nombre }}</h5>
+                <p class="card-text">{{ product.descripcion }}</p>
+                <p><strong>Price:</strong> ${{ product.precio }}</p>
+                <p><strong>Stock:</strong> {{ product.stock }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!--Pagination Controls-->
+    <div class="d-flex justify-content-center mt-5">
+        <pagination-controls (pageChange)="page = $event"></pagination-controls>
+    </div>
+
+</div>

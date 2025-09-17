@@ -1,0 +1,8 @@
+{
+    "/api": {
+        "target": "https://inproyi.com/deportivo/proydeportivo/index.php",
+        "secure": false,
+        "changeOrigin": true,
+        "pathRewrite": { "^/api": "" }
+    }
+}
